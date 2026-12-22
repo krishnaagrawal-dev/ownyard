@@ -314,3 +314,29 @@ def import_railway(
         return Reply(data, render_import(data))
 
     _run(ctx, "import railway", file, json_output, body)
+
+
+@app.command()
+def eject(
+    ctx: typer.Context,
+    out_dir: Annotated[
+        Path, typer.Option("--out", help="Directory for the Pulumi program.")
+    ] = Path("infra"),
+    force: Annotated[
+        bool,
+        typer.Option("--force", help="Write into a non-empty directory; deletes nothing."),
+    ] = False,
+    file: FileOption = None,
+    json_output: JsonOption = False,
+) -> None:
+    """Write a standalone Pulumi project that deploys the same resources without ownyard."""
+
+    def body(out: Output, path: Path) -> Reply:
+        # Imported here so the other commands never load pulumi.
+        from ownyard.eject import eject_project
+        from ownyard.output import render_eject
+
+        result = eject_project(path, out_dir, force=force)
+        return Reply(result.to_dict(), render_eject(result.path, result.files))
+
+    _run(ctx, "eject", file, json_output, body)

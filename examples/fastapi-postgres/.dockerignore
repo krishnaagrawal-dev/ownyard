@@ -1,0 +1,13 @@
+.venv*
+__pycache__
+*.pyc
+.pytest_cache
+.git
+.env
+.env.*
+Dockerfile
+.dockerignore
+README.md
+ownyard.toml
+test_app.py
+requirements-dev.txt

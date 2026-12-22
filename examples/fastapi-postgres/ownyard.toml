@@ -1,0 +1,22 @@
+name = "fastapi-postgres"
+region = "us-east-1"
+
+[service.web]
+type = "web"
+dockerfile = "Dockerfile"
+context = "."
+port = 8000
+health_check_path = "/health"
+cpu = 256
+memory = 512
+min_instances = 1
+max_instances = 2
+env = { LOG_LEVEL = "info" }
+secrets = []
+
+[database.main]
+engine = "postgres"
+version = "16"
+instance = "db.t4g.micro"
+storage_gb = 20
+env_var = "DATABASE_URL"

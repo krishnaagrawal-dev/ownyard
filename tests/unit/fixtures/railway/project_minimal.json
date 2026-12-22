@@ -1,0 +1,18 @@
+{
+  "project": {
+    "id": "proj-2",
+    "name": "tiny",
+    "environments": [{"id": "env-prod", "name": "production"}]
+  },
+  "instances": [
+    {
+      "serviceId": "svc-web", "serviceName": "web", "builder": "DOCKERFILE",
+      "dockerfilePath": null, "rootDirectory": null, "startCommand": null,
+      "healthcheckPath": null, "cronSchedule": null, "region": null,
+      "source": null,
+      "domains": {"serviceDomains": [{"domain": "web-production.up.railway.app", "targetPort": 5000}], "customDomains": []}
+    }
+  ],
+  "volumes": [],
+  "variables": {"svc-web": {"GAMMA_VAR": "@marker:GAMMA_VAR"}}
+}

@@ -1,0 +1,51 @@
+{
+ "source": "https://backboard.railway.app/railway.schema.json (railway.com/railway.schema.json redirects there)",
+ "fetched_on": "2026-12-22",
+ "build_keys": [
+  "buildCommand",
+  "builder",
+  "dockerfilePath",
+  "nixpacksConfigPath",
+  "nixpacksPlan",
+  "nixpacksVersion",
+  "railpackVersion",
+  "watchPatterns"
+ ],
+ "deploy_keys": [
+  "cronSchedule",
+  "drainingSeconds",
+  "healthcheckPath",
+  "healthcheckTimeout",
+  "ipv6EgressEnabled",
+  "limitOverride",
+  "multiRegionConfig",
+  "numReplicas",
+  "overlapSeconds",
+  "preDeployCommand",
+  "preDeployTimeoutSeconds",
+  "region",
+  "registryCredentials",
+  "requiredMountPath",
+  "restartPolicyMaxRetries",
+  "restartPolicyType",
+  "runtime",
+  "sleepApplication",
+  "startCommand"
+ ],
+ "builder_values": [
+  "NIXPACKS",
+  "DOCKERFILE",
+  "RAILPACK",
+  "HEROKU",
+  "PAKETO"
+ ],
+ "multiRegionConfig_values": [
+  "ALL_STACKERS"
+ ],
+ "top_level_keys": [
+  "$schema",
+  "build",
+  "deploy",
+  "environments"
+ ]
+}

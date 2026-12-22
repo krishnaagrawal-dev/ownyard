@@ -33,6 +33,8 @@ app = typer.Typer(
     add_completion=False,
     no_args_is_help=True,
 )
+import_app = typer.Typer(help="Build a ownyard.toml from another platform.", no_args_is_help=True)
+app.add_typer(import_app, name="import")
 
 FileOption = Annotated[
     Path | None,
@@ -255,3 +257,60 @@ def logs(
         return None
 
     _run(ctx, "logs", file, json_output, body)
+
+
+@import_app.command("railway")
+def import_railway(
+    ctx: typer.Context,
+    project: Annotated[
+        str | None,
+        typer.Option("--project", help="Railway project id. Required with RAILWAY_API_TOKEN."),
+    ] = None,
+    environment: Annotated[
+        str | None, typer.Option("--environment", help="Railway environment. Default: production.")
+    ] = None,
+    service: Annotated[
+        str | None, typer.Option("--service", help="Railway service to import as the web service.")
+    ] = None,
+    config: Annotated[
+        Path | None,
+        typer.Option("--config", help="Read this railway.json or railway.toml, not the API."),
+    ] = None,
+    out_path: Annotated[
+        Path | None,
+        typer.Option("--out", help="Where to write the project file. Default: --file."),
+    ] = None,
+    force: Annotated[bool, typer.Option("--force", help="Overwrite an existing file.")] = False,
+    name: Annotated[str | None, typer.Option("--name", help="Name of the ownyard project.")] = None,
+    region: Annotated[str, typer.Option("--region", help="AWS region.")] = "us-east-1",
+    plain: Annotated[
+        list[str] | None,
+        typer.Option("--plain", help="Copy this variable's value into env. Repeatable."),
+    ] = None,
+    file: FileOption = None,
+    json_output: JsonOption = False,
+) -> None:
+    """Build an ownyard.toml from a Railway project (RAILWAY_TOKEN or RAILWAY_API_TOKEN)."""
+
+    def body(out: Output, path: Path) -> Reply:
+        # Imported here so the other commands never load the importer.
+        import os
+
+        from ownyard.importers.railway import ImportOptions, run_import
+        from ownyard.output import render_import
+
+        options = ImportOptions(
+            out=out_path or path,
+            force=force,
+            name=name,
+            region=region,
+            plain=tuple(plain or ()),
+            project=project,
+            environment=environment,
+            service=service,
+            config=config,
+        )
+        data = run_import(options, os.environ).to_dict()
+        return Reply(data, render_import(data))
+
+    _run(ctx, "import railway", file, json_output, body)

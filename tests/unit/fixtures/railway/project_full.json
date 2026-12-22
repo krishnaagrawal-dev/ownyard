@@ -1,0 +1,86 @@
+{
+  "project": {
+    "id": "proj-1",
+    "name": "Shop App",
+    "environments": [
+      {"id": "env-prod", "name": "production"},
+      {"id": "env-stage", "name": "staging"}
+    ]
+  },
+  "instances": [
+    {
+      "serviceId": "svc-api", "serviceName": "api", "builder": "RAILPACK",
+      "dockerfilePath": "docker/Dockerfile.prod", "rootDirectory": "/services/api",
+      "startCommand": "node server.js", "healthcheckPath": "/healthz", "cronSchedule": null,
+      "region": "us-west2", "source": {"image": null, "repo": "acme/shop"},
+      "domains": {
+        "serviceDomains": [{"domain": "api-production.up.railway.app", "targetPort": 8081}],
+        "customDomains": [{"domain": "shop.example.test"}]
+      }
+    },
+    {
+      "serviceId": "svc-pg", "serviceName": "Postgres", "builder": "NIXPACKS",
+      "dockerfilePath": null, "rootDirectory": null, "startCommand": null,
+      "healthcheckPath": null, "cronSchedule": null, "region": "us-west2",
+      "source": {"image": "ghcr.io/railwayapp-templates/postgres-ssl:17", "repo": null},
+      "domains": {"serviceDomains": [], "customDomains": []}
+    },
+    {
+      "serviceId": "svc-redis", "serviceName": "Redis", "builder": "NIXPACKS",
+      "dockerfilePath": null, "rootDirectory": null, "startCommand": null,
+      "healthcheckPath": null, "cronSchedule": null, "region": "us-west2",
+      "source": {"image": "bitnami/redis:7.2", "repo": null},
+      "domains": {"serviceDomains": [], "customDomains": []}
+    },
+    {
+      "serviceId": "svc-worker", "serviceName": "queue-worker", "builder": "RAILPACK",
+      "dockerfilePath": null, "rootDirectory": null, "startCommand": "node worker.js",
+      "healthcheckPath": null, "cronSchedule": null, "region": "us-west2",
+      "source": {"image": null, "repo": "acme/shop"},
+      "domains": {"serviceDomains": [], "customDomains": []}
+    },
+    {
+      "serviceId": "svc-cron", "serviceName": "nightly", "builder": "RAILPACK",
+      "dockerfilePath": null, "rootDirectory": null, "startCommand": null,
+      "healthcheckPath": null, "cronSchedule": "0 3 * * *", "region": "us-west2",
+      "source": {"image": null, "repo": "acme/shop"},
+      "domains": {"serviceDomains": [], "customDomains": []}
+    },
+    {
+      "serviceId": "svc-admin", "serviceName": "admin", "builder": "RAILPACK",
+      "dockerfilePath": null, "rootDirectory": null, "startCommand": null,
+      "healthcheckPath": null, "cronSchedule": null, "region": "us-west2",
+      "source": {"image": null, "repo": "acme/shop"},
+      "domains": {"serviceDomains": [{"domain": "admin-production.up.railway.app", "targetPort": null}], "customDomains": []}
+    }
+  ],
+  "volumes": [
+    {"serviceId": "svc-pg", "mountPath": "/var/lib/postgresql/data", "volume": {"name": "postgres-volume"}},
+    {"serviceId": "svc-api", "mountPath": "/uploads", "volume": {"name": "uploads"}}
+  ],
+  "config": {
+    "services": {
+      "svc-api": {"deploy": {"numReplicas": 3}, "variables": {"IGNORED": {"value": "@marker:CONFIG_VALUE"}}},
+      "svc-admin": {"deploy": {"multiRegionConfig": {"us-west2": {"numReplicas": 1}, "europe-west4": {"numReplicas": 2}}}}
+    }
+  },
+  "variables": {
+    "svc-api": {
+      "PORT": "8080",
+      "DATABASE_URL": "${{Postgres.DATABASE_URL}}",
+      "PGHOST": "${{Postgres.PGHOST}}",
+      "REDIS_URL": "${{Redis.REDIS_URL}}",
+      "ALPHA_VAR": "@marker:ALPHA_VAR",
+      "BETA_VAR": "@marker:BETA_VAR",
+      "LOG_LEVEL": "@marker:LOG_LEVEL",
+      "FEATURE_X": "@marker:FEATURE_X",
+      "my.odd-name": "@marker:ODD_NAME",
+      "RAILWAY_ENVIRONMENT": "@marker:RAILWAY_ENVIRONMENT",
+      "RAILWAY_PUBLIC_DOMAIN": "@marker:RAILWAY_PUBLIC_DOMAIN"
+    },
+    "svc-admin": {
+      "ADMIN_VAR": "@marker:ADMIN_VALUE",
+      "PORT": "3000"
+    }
+  }
+}

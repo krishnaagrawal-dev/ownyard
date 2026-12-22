@@ -1,0 +1,923 @@
+{
+ "endpoint": "https://backboard.railway.com/graphql/v2",
+ "introspected_on": "2026-12-22",
+ "note": "Field names and types of the Railway schema types the importer queries, from __type introspection (no token). Query is trimmed to the fields used. JSON scalars (EnvironmentVariables, EnvironmentConfig) have no introspectable shape.",
+ "types": {
+  "AllDomains": {
+   "fields": {
+    "customDomains": {
+     "args": {},
+     "type": "[CustomDomain!]!"
+    },
+    "serviceDomains": {
+     "args": {},
+     "type": "[ServiceDomain!]!"
+    }
+   },
+   "kind": "OBJECT"
+  },
+  "Builder": {
+   "enum": [
+    "HEROKU",
+    "NIXPACKS",
+    "PAKETO",
+    "RAILPACK"
+   ],
+   "kind": "ENUM"
+  },
+  "CustomDomain": {
+   "fields": {
+    "createdAt": {
+     "args": {},
+     "type": "DateTime"
+    },
+    "deletedAt": {
+     "args": {},
+     "type": "DateTime"
+    },
+    "domain": {
+     "args": {},
+     "type": "String!"
+    },
+    "edgeId": {
+     "args": {},
+     "type": "String"
+    },
+    "environmentId": {
+     "args": {},
+     "type": "String!"
+    },
+    "id": {
+     "args": {},
+     "type": "ID!"
+    },
+    "isRailwayDomain": {
+     "args": {},
+     "type": "Boolean!"
+    },
+    "projectId": {
+     "args": {},
+     "type": "String"
+    },
+    "serviceId": {
+     "args": {},
+     "type": "String!"
+    },
+    "status": {
+     "args": {},
+     "type": "CustomDomainStatus!"
+    },
+    "syncStatus": {
+     "args": {},
+     "type": "CustomDomainSyncStatus!"
+    },
+    "targetPort": {
+     "args": {},
+     "type": "Int"
+    },
+    "updatedAt": {
+     "args": {},
+     "type": "DateTime"
+    }
+   },
+   "kind": "OBJECT"
+  },
+  "Environment": {
+   "fields": {
+    "canAccess": {
+     "args": {},
+     "type": "Boolean!"
+    },
+    "canvasGroupRefs": {
+     "args": {},
+     "type": "JSON!"
+    },
+    "clearanceCachingTurnedOff": {
+     "args": {},
+     "type": "[String!]!"
+    },
+    "clearanceDefault": {
+     "args": {},
+     "type": "Boolean!"
+    },
+    "clearanceDefaultUpdatedAt": {
+     "args": {},
+     "type": "DateTime"
+    },
+    "clearancePropagatedAt": {
+     "args": {},
+     "type": "DateTime"
+    },
+    "clearancePropagationError": {
+     "args": {},
+     "type": "String"
+    },
+    "clearanceServiceCounts": {
+     "args": {},
+     "type": "EnvironmentClearanceServiceCounts!"
+    },
+    "config": {
+     "args": {
+      "decryptVariables": "Boolean"
+     },
+     "type": "EnvironmentConfig!"
+    },
+    "configEtag": {
+     "args": {},
+     "type": "String!"
+    },
+    "createdAt": {
+     "args": {},
+     "type": "DateTime!"
+    },
+    "deletedAt": {
+     "args": {},
+     "type": "DateTime"
+    },
+    "deploymentTriggers": {
+     "args": {
+      "after": "String",
+      "before": "String",
+      "first": "Int",
+      "last": "Int"
+     },
+     "type": "EnvironmentDeploymentTriggersConnection!"
+    },
+    "deployments": {
+     "args": {
+      "after": "String",
+      "before": "String",
+      "first": "Int",
+      "last": "Int"
+     },
+     "type": "EnvironmentDeploymentsConnection!"
+    },
+    "iacPartials": {
+     "args": {},
+     "type": "JSON"
+    },
+    "id": {
+     "args": {},
+     "type": "ID!"
+    },
+    "isEphemeral": {
+     "args": {},
+     "type": "Boolean!"
+    },
+    "meta": {
+     "args": {},
+     "type": "EnvironmentMeta"
+    },
+    "name": {
+     "args": {},
+     "type": "String!"
+    },
+    "projectId": {
+     "args": {},
+     "type": "String!"
+    },
+    "serviceInstances": {
+     "args": {
+      "after": "String",
+      "before": "String",
+      "first": "Int",
+      "last": "Int"
+     },
+     "type": "EnvironmentServiceInstancesConnection!"
+    },
+    "sourceEnvironment": {
+     "args": {},
+     "type": "Environment"
+    },
+    "sourceEnvironmentName": {
+     "args": {},
+     "type": "String"
+    },
+    "unmergedChangesCount": {
+     "args": {},
+     "type": "Int"
+    },
+    "updatedAt": {
+     "args": {},
+     "type": "DateTime!"
+    },
+    "variables": {
+     "args": {
+      "after": "String",
+      "before": "String",
+      "first": "Int",
+      "last": "Int"
+     },
+     "type": "EnvironmentVariablesConnection!"
+    },
+    "volumeInstances": {
+     "args": {
+      "after": "String",
+      "before": "String",
+      "first": "Int",
+      "last": "Int"
+     },
+     "type": "EnvironmentVolumeInstancesConnection!"
+    }
+   },
+   "kind": "OBJECT"
+  },
+  "EnvironmentServiceInstancesConnection": {
+   "fields": {
+    "edges": {
+     "args": {},
+     "type": "[EnvironmentServiceInstancesConnectionEdge!]!"
+    },
+    "pageInfo": {
+     "args": {},
+     "type": "PageInfo!"
+    }
+   },
+   "kind": "OBJECT"
+  },
+  "EnvironmentServiceInstancesConnectionEdge": {
+   "fields": {
+    "cursor": {
+     "args": {},
+     "type": "String!"
+    },
+    "node": {
+     "args": {},
+     "type": "ServiceInstance!"
+    }
+   },
+   "kind": "OBJECT"
+  },
+  "EnvironmentVolumeInstancesConnection": {
+   "fields": {
+    "edges": {
+     "args": {},
+     "type": "[EnvironmentVolumeInstancesConnectionEdge!]!"
+    },
+    "pageInfo": {
+     "args": {},
+     "type": "PageInfo!"
+    }
+   },
+   "kind": "OBJECT"
+  },
+  "EnvironmentVolumeInstancesConnectionEdge": {
+   "fields": {
+    "cursor": {
+     "args": {},
+     "type": "String!"
+    },
+    "node": {
+     "args": {},
+     "type": "VolumeInstance!"
+    }
+   },
+   "kind": "OBJECT"
+  },
+  "PageInfo": {
+   "fields": {
+    "endCursor": {
+     "args": {},
+     "type": "String"
+    },
+    "hasNextPage": {
+     "args": {},
+     "type": "Boolean!"
+    },
+    "hasPreviousPage": {
+     "args": {},
+     "type": "Boolean!"
+    },
+    "startCursor": {
+     "args": {},
+     "type": "String"
+    }
+   },
+   "kind": "OBJECT"
+  },
+  "Project": {
+   "fields": {
+    "baseEnvironment": {
+     "args": {},
+     "type": "Environment"
+    },
+    "baseEnvironmentId": {
+     "args": {},
+     "type": "String"
+    },
+    "botPrEnvironments": {
+     "args": {},
+     "type": "Boolean!"
+    },
+    "buckets": {
+     "args": {
+      "after": "String",
+      "before": "String",
+      "first": "Int",
+      "last": "Int"
+     },
+     "type": "ProjectBucketsConnection!"
+    },
+    "clearanceDefaultForNewEnvironments": {
+     "args": {},
+     "type": "Boolean!"
+    },
+    "clearanceTokens": {
+     "args": {},
+     "type": "[ClearanceToken!]!"
+    },
+    "createdAt": {
+     "args": {},
+     "type": "DateTime!"
+    },
+    "deletedAt": {
+     "args": {},
+     "type": "DateTime"
+    },
+    "description": {
+     "args": {},
+     "type": "String"
+    },
+    "environments": {
+     "args": {
+      "after": "String",
+      "before": "String",
+      "first": "Int",
+      "isEphemeral": "Boolean",
+      "last": "Int",
+      "sort": "SortOrder"
+     },
+     "type": "ProjectEnvironmentsConnection!"
+    },
+    "expiredAt": {
+     "args": {},
+     "type": "DateTime"
+    },
+    "featureFlags": {
+     "args": {},
+     "type": "[ActiveProjectFeatureFlag!]!"
+    },
+    "focusedPrEnvironments": {
+     "args": {},
+     "type": "Boolean!"
+    },
+    "groups": {
+     "args": {
+      "after": "String",
+      "before": "String",
+      "first": "Int",
+      "last": "Int"
+     },
+     "type": "ProjectGroupsConnection!"
+    },
+    "id": {
+     "args": {},
+     "type": "ID!"
+    },
+    "isPublic": {
+     "args": {},
+     "type": "Boolean!"
+    },
+    "isScratchpad": {
+     "args": {},
+     "type": "Boolean!"
+    },
+    "isTempProject": {
+     "args": {},
+     "type": "Boolean!"
+    },
+    "members": {
+     "args": {},
+     "type": "[ProjectMember!]!"
+    },
+    "name": {
+     "args": {},
+     "type": "String!"
+    },
+    "prDeploys": {
+     "args": {},
+     "type": "Boolean!"
+    },
+    "primaryEnvironmentId": {
+     "args": {},
+     "type": "String"
+    },
+    "projectPermissions": {
+     "args": {
+      "after": "String",
+      "before": "String",
+      "first": "Int",
+      "last": "Int"
+     },
+     "type": "ProjectProjectPermissionsConnection!"
+    },
+    "services": {
+     "args": {
+      "after": "String",
+      "before": "String",
+      "first": "Int",
+      "last": "Int"
+     },
+     "type": "ProjectServicesConnection!"
+    },
+    "subscriptionPlanLimit": {
+     "args": {},
+     "type": "SubscriptionPlanLimit!"
+    },
+    "subscriptionType": {
+     "args": {},
+     "type": "SubscriptionPlanType!"
+    },
+    "updatedAt": {
+     "args": {},
+     "type": "DateTime!"
+    },
+    "viewerRole": {
+     "args": {},
+     "type": "ProjectRole"
+    },
+    "volumes": {
+     "args": {
+      "after": "String",
+      "before": "String",
+      "first": "Int",
+      "last": "Int"
+     },
+     "type": "ProjectVolumesConnection!"
+    },
+    "workspace": {
+     "args": {},
+     "type": "Workspace"
+    },
+    "workspaceId": {
+     "args": {},
+     "type": "String"
+    }
+   },
+   "kind": "OBJECT"
+  },
+  "ProjectEnvironmentsConnection": {
+   "fields": {
+    "edges": {
+     "args": {},
+     "type": "[ProjectEnvironmentsConnectionEdge!]!"
+    },
+    "pageInfo": {
+     "args": {},
+     "type": "PageInfo!"
+    }
+   },
+   "kind": "OBJECT"
+  },
+  "ProjectEnvironmentsConnectionEdge": {
+   "fields": {
+    "cursor": {
+     "args": {},
+     "type": "String!"
+    },
+    "node": {
+     "args": {},
+     "type": "Environment!"
+    }
+   },
+   "kind": "OBJECT"
+  },
+  "ProjectToken": {
+   "fields": {
+    "createdAt": {
+     "args": {},
+     "type": "DateTime!"
+    },
+    "displayToken": {
+     "args": {},
+     "type": "String!"
+    },
+    "environment": {
+     "args": {},
+     "type": "Environment!"
+    },
+    "environmentId": {
+     "args": {},
+     "type": "String!"
+    },
+    "id": {
+     "args": {},
+     "type": "ID!"
+    },
+    "name": {
+     "args": {},
+     "type": "String!"
+    },
+    "project": {
+     "args": {},
+     "type": "Project!"
+    },
+    "projectId": {
+     "args": {},
+     "type": "String!"
+    }
+   },
+   "kind": "OBJECT"
+  },
+  "Query": {
+   "fields": {
+    "environment": {
+     "args": {
+      "id": "String!",
+      "projectId": "String"
+     },
+     "type": "Environment!"
+    },
+    "project": {
+     "args": {
+      "id": "String!"
+     },
+     "type": "Project!"
+    },
+    "projectToken": {
+     "args": {},
+     "type": "ProjectToken!"
+    },
+    "variables": {
+     "args": {
+      "environmentId": "String!",
+      "projectId": "String!",
+      "serviceId": "String",
+      "unrendered": "Boolean"
+     },
+     "type": "EnvironmentVariables!"
+    }
+   },
+   "kind": "OBJECT"
+  },
+  "ServiceDomain": {
+   "fields": {
+    "createdAt": {
+     "args": {},
+     "type": "DateTime"
+    },
+    "deletedAt": {
+     "args": {},
+     "type": "DateTime"
+    },
+    "domain": {
+     "args": {},
+     "type": "String!"
+    },
+    "edgeId": {
+     "args": {},
+     "type": "String"
+    },
+    "environmentId": {
+     "args": {},
+     "type": "String!"
+    },
+    "id": {
+     "args": {},
+     "type": "ID!"
+    },
+    "newDomainName": {
+     "args": {},
+     "type": "String"
+    },
+    "newHostLabel": {
+     "args": {},
+     "type": "String"
+    },
+    "projectId": {
+     "args": {},
+     "type": "String"
+    },
+    "serviceId": {
+     "args": {},
+     "type": "String!"
+    },
+    "suffix": {
+     "args": {},
+     "type": "String"
+    },
+    "syncStatus": {
+     "args": {},
+     "type": "ServiceDomainSyncStatus!"
+    },
+    "targetPort": {
+     "args": {},
+     "type": "Int"
+    },
+    "updatedAt": {
+     "args": {},
+     "type": "DateTime"
+    }
+   },
+   "kind": "OBJECT"
+  },
+  "ServiceInstance": {
+   "fields": {
+    "activeDeployments": {
+     "args": {},
+     "type": "[Deployment!]!"
+    },
+    "autoInstrumentationEnabled": {
+     "args": {},
+     "type": "Boolean!"
+    },
+    "buildCommand": {
+     "args": {},
+     "type": "String"
+    },
+    "builder": {
+     "args": {},
+     "type": "Builder!"
+    },
+    "clearance": {
+     "args": {},
+     "type": "Boolean"
+    },
+    "clearanceEffective": {
+     "args": {},
+     "type": "Boolean!"
+    },
+    "createdAt": {
+     "args": {},
+     "type": "DateTime!"
+    },
+    "cronSchedule": {
+     "args": {},
+     "type": "String"
+    },
+    "deletedAt": {
+     "args": {},
+     "type": "DateTime"
+    },
+    "dockerfilePath": {
+     "args": {},
+     "type": "String"
+    },
+    "domains": {
+     "args": {},
+     "type": "AllDomains!"
+    },
+    "drainingSeconds": {
+     "args": {},
+     "type": "Int"
+    },
+    "edgeConfig": {
+     "args": {},
+     "type": "EdgeConfig"
+    },
+    "environmentId": {
+     "args": {},
+     "type": "String!"
+    },
+    "hasEverDeployed": {
+     "args": {},
+     "type": "Boolean!"
+    },
+    "healthcheckCommand": {
+     "args": {},
+     "type": "String"
+    },
+    "healthcheckPath": {
+     "args": {},
+     "type": "String"
+    },
+    "healthcheckPort": {
+     "args": {},
+     "type": "Int"
+    },
+    "healthcheckTimeout": {
+     "args": {},
+     "type": "Int"
+    },
+    "healthcheckType": {
+     "args": {},
+     "type": "HealthcheckType"
+    },
+    "hideUnhealthyReplicas": {
+     "args": {},
+     "type": "Boolean!"
+    },
+    "id": {
+     "args": {},
+     "type": "ID!"
+    },
+    "ipv6EgressEnabled": {
+     "args": {},
+     "type": "Boolean"
+    },
+    "isUpdatable": {
+     "args": {},
+     "type": "Boolean!"
+    },
+    "latestDeployment": {
+     "args": {},
+     "type": "Deployment"
+    },
+    "nextCronRunAt": {
+     "args": {},
+     "type": "DateTime"
+    },
+    "nixpacksPlan": {
+     "args": {},
+     "type": "JSON"
+    },
+    "overlapSeconds": {
+     "args": {},
+     "type": "Int"
+    },
+    "preDeployCommand": {
+     "args": {},
+     "type": "JSON"
+    },
+    "preDeployTimeoutSeconds": {
+     "args": {},
+     "type": "Int"
+    },
+    "railpackInfo": {
+     "args": {},
+     "type": "RailpackInfo"
+    },
+    "railwayConfigFile": {
+     "args": {},
+     "type": "String"
+    },
+    "region": {
+     "args": {},
+     "type": "String"
+    },
+    "resolvedFileConfig": {
+     "args": {},
+     "type": "ResolvedFileConfig"
+    },
+    "restartPolicyMaxRetries": {
+     "args": {},
+     "type": "Int!"
+    },
+    "restartPolicyType": {
+     "args": {},
+     "type": "RestartPolicyType!"
+    },
+    "rootDirectory": {
+     "args": {},
+     "type": "String"
+    },
+    "service": {
+     "args": {},
+     "type": "Service!"
+    },
+    "serviceId": {
+     "args": {},
+     "type": "String!"
+    },
+    "serviceName": {
+     "args": {},
+     "type": "String!"
+    },
+    "sleepApplication": {
+     "args": {},
+     "type": "Boolean"
+    },
+    "source": {
+     "args": {},
+     "type": "ServiceSource"
+    },
+    "startCommand": {
+     "args": {},
+     "type": "String"
+    },
+    "tracingEnabled": {
+     "args": {},
+     "type": "Boolean!"
+    },
+    "updatedAt": {
+     "args": {},
+     "type": "DateTime!"
+    },
+    "upstreamUrl": {
+     "args": {},
+     "type": "String"
+    },
+    "usesConfigAsCode": {
+     "args": {},
+     "type": "Boolean!"
+    },
+    "vmCronPhaseSeconds": {
+     "args": {},
+     "type": "Int"
+    },
+    "watchPatterns": {
+     "args": {},
+     "type": "[String!]!"
+    }
+   },
+   "kind": "OBJECT"
+  },
+  "ServiceSource": {
+   "fields": {
+    "image": {
+     "args": {},
+     "type": "String"
+    },
+    "repo": {
+     "args": {},
+     "type": "String"
+    }
+   },
+   "kind": "OBJECT"
+  },
+  "Volume": {
+   "fields": {
+    "createdAt": {
+     "args": {},
+     "type": "DateTime!"
+    },
+    "id": {
+     "args": {},
+     "type": "ID!"
+    },
+    "name": {
+     "args": {},
+     "type": "String!"
+    },
+    "project": {
+     "args": {},
+     "type": "Project!"
+    },
+    "projectId": {
+     "args": {},
+     "type": "String!"
+    }
+   },
+   "kind": "OBJECT"
+  },
+  "VolumeInstance": {
+   "fields": {
+    "createdAt": {
+     "args": {},
+     "type": "DateTime!"
+    },
+    "currentSizeMB": {
+     "args": {},
+     "type": "Float!"
+    },
+    "deletedAt": {
+     "args": {},
+     "type": "DateTime"
+    },
+    "environment": {
+     "args": {},
+     "type": "Environment!"
+    },
+    "environmentId": {
+     "args": {},
+     "type": "String!"
+    },
+    "externalId": {
+     "args": {},
+     "type": "String"
+    },
+    "id": {
+     "args": {},
+     "type": "ID!"
+    },
+    "isPendingDeletion": {
+     "args": {},
+     "type": "Boolean!"
+    },
+    "mountPath": {
+     "args": {},
+     "type": "String!"
+    },
+    "region": {
+     "args": {},
+     "type": "String"
+    },
+    "service": {
+     "args": {},
+     "type": "Service!"
+    },
+    "serviceId": {
+     "args": {},
+     "type": "String"
+    },
+    "sizeMB": {
+     "args": {},
+     "type": "Int!"
+    },
+    "state": {
+     "args": {},
+     "type": "VolumeState"
+    },
+    "volume": {
+     "args": {},
+     "type": "Volume!"
+    },
+    "volumeId": {
+     "args": {},
+     "type": "String!"
+    }
+   },
+   "kind": "OBJECT"
+  }
+ }
+}

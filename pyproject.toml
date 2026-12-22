@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ownyard"
+dynamic = ["version"]
+description = "Railway's workflow on your own AWS account."
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = [
+    "typer>=0.29",
+    "pydantic>=2.14",
+    "tomli-w>=1.2",
+    "pulumi>=3.200",
+    "pulumi-aws>=7.50,<8",
+    "pulumi-random>=4.18",
+    "boto3>=1.40",
+]
+
+[project.scripts]
+ownyard = "ownyard.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+    "mypy",
+    "boto3-stubs[ec2,ecr,ecs,kms,logs,rds,s3,secretsmanager,sts]>=1.45.5",
+]
+
+[tool.hatch.version]
+path = "src/ownyard/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ownyard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests/unit"]
+# Markdown holds illustrative snippets, not code to format.
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+plugins = ["pydantic.mypy"]
